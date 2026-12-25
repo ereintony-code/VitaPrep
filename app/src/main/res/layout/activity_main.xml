@@ -75,7 +75,7 @@
 
                 <TextView style="@style/CardTitle" android:text="1 · Ruta de datos del juego" />
                 <TextView style="@style/CardHelp"
-                    android:text="Selecciona la carpeta con los archivos del juego: la carpeta del título (PCSE00764) o una carpeta que contenga app/, patch/ y addcont/." />
+                    android:text="Selecciona la carpeta del título o una carpeta que contenga app/, patch/ y addcont/." />
 
                 <TextView
                     android:id="@+id/inputPath"
@@ -261,7 +261,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:hint="Clave de la copia (opcional)"
-                    app:helperText="Se detecta solo de work.bin; introdúcela si no está disponible">
+                    app:helperText="Se detecta de work.bin o de la clave pública del título; también puedes introducirla">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/klicenseeInput"
@@ -272,6 +272,14 @@
                         android:maxLength="34"
                         android:textSize="13sp" />
                 </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/chkOriginalNames"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:checked="true"
+                    android:text="Conservar nombres originales (listo para lanzador)" />
 
                 <TextView
                     android:id="@+id/outputPath"

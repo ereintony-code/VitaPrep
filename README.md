@@ -5,7 +5,8 @@ Utilidad de Android para **inspeccionar y preparar los datos de tu propia copia 
 ## Qué hace
 
 - **Analiza** una carpeta y determina si sus archivos están protegidos por las capas PFS (`SCENGPFS` / `SCEIRODB`) o SELF (`SCE\0`), o si ya están listos (`CPK `, `7F 45 4C 46`), mostrando un resumen por categoría.
-- **Prepara** la copia en una carpeta aparte: revierte PFS por sectores (verificando HMAC-SHA1) y convierte los ejecutables SELF a ELF (`.elf`), leyendo la clave de 16 bytes automáticamente del `work.bin` de la copia.
+- **Prepara** la copia en una carpeta aparte: revierte PFS por sectores (verificando HMAC-SHA1) y convierte los ejecutables SELF a ELF, leyendo la clave de 16 bytes del `work.bin` de la copia o, si no está disponible, de la clave pública del título (introducible también de forma manual).
+- **Modo «Conservar nombres originales»:** sobrescribe cada SELF ya copiado en la carpeta de salida con su ELF manteniendo el nombre original (`eboot.bin`, `*.suprx`), de modo que el resultado queda listo para usar directamente por un lanzador sin renombrados manuales. Desmarcándolo se genera `<nombre>.elf` junto al original copiado.
 - **No modifica ni elimina** los archivos originales. Todo se procesa en el dispositivo.
 
 ## Requisitos

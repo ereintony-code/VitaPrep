@@ -194,8 +194,14 @@ object VitaDecryptor {
         klicenseeOverride: ByteArray? = null,
         onProgress: (String, Int, Int) -> Unit = { _, _, _ -> },
         cancelled: () -> Boolean = { false },
+        keepOriginalNames: Boolean = false,
     ): ResultadoDescifrado {
         val roots = contentRoots(input)
+        val publicFallback = { node: DocNode ->
+            val sfo = node.child("sce_sys")?.child("param.sfo")
+            val titleId = sfo?.let { Sfo.parse(head(it, 4096)).titleId }.orEmpty()
+            TitleKeys.forTitle(titleId)
+        }
         if (roots.size > 1) {
             val fallback = klicenseeOverride ?: findLicenseDeep(input).first?.klicensee
             var total = ResultadoDescifrado(0, 0, 0, 0, 0, mutableListOf())
@@ -204,10 +210,12 @@ object VitaDecryptor {
                 if (cancelled()) throw InterruptedException("Cancelado")
                 var dest = outDir
                 for (part in rel.split('/')) dest = dest.ensureChild(part, true)
-                val localKlic = klicenseeOverride ?: findLicense(node).first?.klicensee ?: fallback
+                val localKlic = klicenseeOverride ?: findLicense(node).first?.klicensee
+                    ?: fallback ?: publicFallback(node)
                 val r = decryptSingle(node, dest, localKlic,
                     onProgress = { t, d, n -> onProgress("$rel · $t", d, n) },
-                    cancelled = cancelled)
+                    cancelled = cancelled,
+                    keepOriginalNames = keepOriginalNames)
                 total = ResultadoDescifrado(
                     total.pfsDecrypted + r.pfsDecrypted,
                     total.pfsCopied + r.pfsCopied,
@@ -220,8 +228,9 @@ object VitaDecryptor {
             }
             return total.copy(avisos = avisos)
         }
-        val klic = klicenseeOverride ?: findLicense(input).first?.klicensee ?: findLicenseDeep(input).first?.klicensee
-        return decryptSingle(input, outDir, klic, onProgress, cancelled)
+        val klic = klicenseeOverride ?: findLicense(input).first?.klicensee
+            ?: findLicenseDeep(input).first?.klicensee ?: publicFallback(input)
+        return decryptSingle(input, outDir, klic, onProgress, cancelled, keepOriginalNames)
     }
 
     private fun decryptSingle(
@@ -229,6 +238,7 @@ object VitaDecryptor {
         klic: ByteArray?,
         onProgress: (String, Int, Int) -> Unit,
         cancelled: () -> Boolean,
+        keepOriginalNames: Boolean = false,
     ): ResultadoDescifrado {
         val filesDb = input.child("sce_pfs")?.child("files.db")
         val pfsCifrado = filesDb != null &&
@@ -268,13 +278,20 @@ object VitaDecryptor {
             val data = node.openRead().use { it.readBytes() }
             try {
                 val elf = SceSelf.decrypt(data, klic, verifyDigest = true)
-                val parent = node.file.parentFile
-                    ?: throw IllegalStateException("Sin directorio padre para ${node.name}")
-                val elfNode = parent.findFile("${node.name}.elf")
-                    ?: parent.createFile("", "${node.name}.elf")
-                    ?: throw IllegalStateException("No se pudo crear ${node.name}.elf")
-                val out = node.resolver.openOutputStream(elfNode.uri)
-                    ?: throw IllegalStateException("No se pudo escribir ${node.name}.elf")
+                val (targetUri, targetName) = if (keepOriginalNames) {
+                    // Sobrescribe el archivo ya copiado en outDir conservando su nombre original
+                    // (p. ej. eboot.bin, libc.suprx). El original en input nunca se modifica.
+                    node.uri to node.name
+                } else {
+                    val parent = node.file.parentFile
+                        ?: throw IllegalStateException("Sin directorio padre para ${node.name}")
+                    val elfDoc = parent.findFile("${node.name}.elf")
+                        ?: parent.createFile("", "${node.name}.elf")
+                        ?: throw IllegalStateException("No se pudo crear ${node.name}.elf")
+                    elfDoc.uri to (elfDoc.name ?: "${node.name}.elf")
+                }
+                val out = node.resolver.openOutputStream(targetUri)
+                    ?: throw IllegalStateException("No se pudo escribir $targetName")
                 out.use { it.write(elf) }
                 selfOk++
             } catch (e: Exception) {

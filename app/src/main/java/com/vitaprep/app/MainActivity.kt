@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.lifecycleScope
 import com.vitaprep.app.crypto.DocNode
+import com.vitaprep.app.crypto.TitleKeys
 import com.vitaprep.app.crypto.VitaDecryptor
 import com.vitaprep.app.databinding.ActivityMainBinding
 import kotlinx.coroutines.Dispatchers
@@ -42,6 +43,7 @@ class MainActivity : AppCompatActivity() {
         b.statusExplain.text = "Pulsa «Analizar estado» para comprobar el estado de esta ruta."
         b.gameInfo.visibility = View.GONE
         b.licenseInfo.visibility = View.GONE
+        b.klicenseeInput.setText("")
         b.logText.visibility = View.GONE
         setStep(1)
     }
@@ -130,7 +132,7 @@ class MainActivity : AppCompatActivity() {
             VitaDecryptor.Estado.NO_RECONOCIDO -> Quad(
                 "NO RECONOCIDO", R.color.color_neutral_bg, R.color.color_warn,
                 "No se hallaron marcadores PFS/SELF ni ficheros de juego reconocibles. " +
-                    "Selecciona la carpeta del título (por ejemplo PCSE00764) o la carpeta que contiene app/, patch/ y addcont/."
+                    "Selecciona la carpeta del título o la carpeta que contiene app/, patch/ y addcont/."
             )
         }
         showStatus(label, bg, fg)
@@ -152,6 +154,18 @@ class MainActivity : AppCompatActivity() {
             b.licenseInfo.text = "Clave de la copia (${a.licenciaOrigen})\n" +
                 "Content ID: ${lic.contentId}\n" +
                 "Clave: ${VitaDecryptor.formatKlicensee(lic.klicensee)}"
+        }
+        // Si no hay work.bin/license.rif, proponer la clave pública del título (B)
+        if (a.licencia == null) {
+            val pubHex = TitleKeys.hexFor(a.titleId)
+            if (pubHex != null) {
+                if (b.klicenseeInput.text?.toString().isNullOrBlank()) {
+                    b.klicenseeInput.setText(pubHex)
+                }
+                b.licenseInfo.visibility = View.VISIBLE
+                b.licenseInfo.text = "Clave pública del título aplicada (${a.titleId})\n" +
+                    "Clave: $pubHex"
+            }
         }
 
         val sb = StringBuilder()
@@ -249,6 +263,7 @@ class MainActivity : AppCompatActivity() {
                             }
                         },
                         cancelled = { cancelled },
+                        keepOriginalNames = b.chkOriginalNames.isChecked,
                     )
                 }
             }
