@@ -43,7 +43,7 @@
             <TextView
                 android:id="@+id/step1"
                 style="@style/StepPill"
-                android:text="1  Elegir ruta" />
+                android:text="@string/step1" />
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="2dp"
@@ -52,7 +52,7 @@
             <TextView
                 android:id="@+id/step2"
                 style="@style/StepPill"
-                android:text="2  Analizar" />
+                android:text="@string/step2" />
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="2dp"
@@ -61,7 +61,7 @@
             <TextView
                 android:id="@+id/step3"
                 style="@style/StepPill"
-                android:text="3  Preparar" />
+                android:text="@string/step3" />
         </LinearLayout>
 
         <!-- ===================== PASO 1: RUTA ===================== -->
@@ -73,25 +73,25 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <TextView style="@style/CardTitle" android:text="1 · Ruta de datos del juego" />
+                <TextView style="@style/CardTitle" android:text="@string/card1_title" />
                 <TextView style="@style/CardHelp"
-                    android:text="Selecciona la carpeta del título o una carpeta que contenga app/, patch/ y addcont/." />
+                    android:text="@string/card1_help" />
 
                 <TextView
                     android:id="@+id/inputPath"
                     style="@style/PathBox"
-                    android:text="Ninguna carpeta seleccionada" />
+                    android:text="@string/input_none" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSelectInput"
                     style="@style/FullButton"
-                    android:text="Seleccionar carpeta" />
+                    android:text="@string/btn_select_input" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAnalyze"
                     style="@style/FullButtonTonal"
                     android:layout_marginTop="8dp"
-                    android:text="Analizar estado" />
+                    android:text="@string/btn_analyze" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -104,7 +104,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <TextView style="@style/CardTitle" android:text="2 · Resultado del análisis" />
+                <TextView style="@style/CardTitle" android:text="@string/card2_title" />
 
                 <TextView
                     android:id="@+id/statusBadge"
@@ -114,7 +114,7 @@
                     android:background="@color/color_neutral_bg"
                     android:gravity="center"
                     android:padding="14dp"
-                    android:text="SIN ANALIZAR"
+                    android:text="@string/status_none"
                     android:textColor="@color/color_ink"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -124,7 +124,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:text="Selecciona una carpeta y pulsa Analizar para ver el estado de sus archivos."
+                    android:text="@string/status_explain_idle"
                     android:textColor="@color/color_ink"
                     android:textSize="13sp"
                     android:lineSpacingExtra="2dp" />
@@ -138,11 +138,11 @@
 
                     <LinearLayout style="@style/StatCell">
                         <TextView android:id="@+id/statPfs" style="@style/StatValue" android:text="—" />
-                        <TextView style="@style/StatLabel" android:text="Capa PFS" />
+                        <TextView style="@style/StatLabel" android:text="@string/stat_pfs" />
                     </LinearLayout>
                     <LinearLayout style="@style/StatCell">
                         <TextView android:id="@+id/statSelf" style="@style/StatValue" android:text="—" />
-                        <TextView style="@style/StatLabel" android:text="SELF protegidos" />
+                        <TextView style="@style/StatLabel" android:text="@string/stat_self" />
                     </LinearLayout>
                 </LinearLayout>
                 <LinearLayout
@@ -153,11 +153,11 @@
 
                     <LinearLayout style="@style/StatCell">
                         <TextView android:id="@+id/statPlain" style="@style/StatValue" android:text="—" />
-                        <TextView style="@style/StatLabel" android:text="Archivos en claro" />
+                        <TextView style="@style/StatLabel" android:text="@string/stat_plain" />
                     </LinearLayout>
                     <LinearLayout style="@style/StatCell">
                         <TextView android:id="@+id/statLic" style="@style/StatValue" android:text="—" />
-                        <TextView style="@style/StatLabel" android:text="Licencia" />
+                        <TextView style="@style/StatLabel" android:text="@string/stat_lic" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -181,9 +181,9 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <TextView style="@style/CardTitle" android:text="Cómo se ve una copia sin preparar vs. preparada" />
+                <TextView style="@style/CardTitle" android:text="@string/cmp_title" />
                 <TextView style="@style/CardHelp"
-                    android:text="El juego de PS Vita llega protegido por dos capas. Esto es lo que cambia al prepararlo:" />
+                    android:text="@string/cmp_help" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -203,15 +203,15 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="SIN PREPARAR"
+                            android:text="@string/cmp_before"
                             android:textColor="@color/color_lock_accent"
                             android:textSize="13sp"
                             android:textStyle="bold" />
-                        <TextView style="@style/CmpRow" android:text="SELF  →  SCE\\0" />
-                        <TextView style="@style/CmpRow" android:text="Índice  →  SCENGPFS" />
-                        <TextView style="@style/CmpRow" android:text="Firmas  →  SCEIRODB" />
-                        <TextView style="@style/CmpRow" android:text="Datos  →  AES protegido" />
-                        <TextView style="@style/CmpNote" android:text="No legible por el juego en PC" />
+                        <TextView style="@style/CmpRow" android:text="@string/cmp_before_self" />
+                        <TextView style="@style/CmpRow" android:text="@string/cmp_before_index" />
+                        <TextView style="@style/CmpRow" android:text="@string/cmp_before_sig" />
+                        <TextView style="@style/CmpRow" android:text="@string/cmp_before_data" />
+                        <TextView style="@style/CmpNote" android:text="@string/cmp_before_note" />
                     </LinearLayout>
 
                     <!-- Columna PREPARADA -->
@@ -227,21 +227,21 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="PREPARADA"
+                            android:text="@string/cmp_after"
                             android:textColor="@color/color_unlock_accent"
                             android:textSize="13sp"
                             android:textStyle="bold" />
-                        <TextView style="@style/CmpRow" android:text="ELF  →  7F 45 4C 46" />
-                        <TextView style="@style/CmpRow" android:text="Índice  →  sin cifrar" />
-                        <TextView style="@style/CmpRow" android:text="Firmas  →  verificadas" />
-                        <TextView style="@style/CmpRow" android:text="Datos  →  CPK en claro" />
-                        <TextView style="@style/CmpNote" android:text="Listo para usar en PC / emulador" />
+                        <TextView style="@style/CmpRow" android:text="@string/cmp_after_elf" />
+                        <TextView style="@style/CmpRow" android:text="@string/cmp_after_index" />
+                        <TextView style="@style/CmpRow" android:text="@string/cmp_after_sig" />
+                        <TextView style="@style/CmpRow" android:text="@string/cmp_after_data" />
+                        <TextView style="@style/CmpNote" android:text="@string/cmp_after_note" />
                     </LinearLayout>
                 </LinearLayout>
 
                 <TextView style="@style/CardHelp"
                     android:layout_marginTop="10dp"
-                    android:text="La clave de la copia (16 bytes) se lee automáticamente de work.bin. Primero se prepara la capa PFS (sectores) y luego SELF (ejecutables → .elf)." />
+                    android:text="@string/cmp_foot" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -254,14 +254,14 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <TextView style="@style/CardTitle" android:text="3 · Preparar" />
+                <TextView style="@style/CardTitle" android:text="@string/card3_title" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:hint="Clave de la copia (opcional)"
-                    app:helperText="Se detecta de work.bin o de la clave pública del título; también puedes introducirla">
+                    android:hint="@string/klic_hint"
+                    app:helperText="@string/klic_helper">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/klicenseeInput"
@@ -279,24 +279,24 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:checked="true"
-                    android:text="Conservar nombres originales (listo para lanzador)" />
+                    android:text="@string/chk_original_names" />
 
                 <TextView
                     android:id="@+id/outputPath"
                     style="@style/PathBox"
                     android:layout_marginTop="10dp"
-                    android:text="Carpeta de salida: sin elegir" />
+                    android:text="@string/output_none" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSelectOutput"
                     style="@style/FullButtonOutline"
-                    android:text="Elegir carpeta de salida" />
+                    android:text="@string/btn_select_output" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnDecrypt"
                     style="@style/FullButton"
                     android:layout_marginTop="8dp"
-                    android:text="Preparar ahora" />
+                    android:text="@string/btn_decrypt" />
 
                 <com.google.android.material.progressindicator.LinearProgressIndicator
                     android:id="@+id/progress"
@@ -339,11 +339,11 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <TextView style="@style/CardTitle" android:text="Guía rápida" />
-                <TextView style="@style/GuideRow" android:text="1. Selecciona la carpeta de datos del juego." />
-                <TextView style="@style/GuideRow" android:text="2. Pulsa Analizar: verás si está protegida o ya lista." />
-                <TextView style="@style/GuideRow" android:text="3. Si está protegida, elige una carpeta de salida y pulsa Preparar." />
-                <TextView style="@style/GuideRow" android:text="4. Los archivos originales nunca se modifican." />
+                <TextView style="@style/CardTitle" android:text="@string/guide_title" />
+                <TextView style="@style/GuideRow" android:text="@string/guide_1" />
+                <TextView style="@style/GuideRow" android:text="@string/guide_2" />
+                <TextView style="@style/GuideRow" android:text="@string/guide_3" />
+                <TextView style="@style/GuideRow" android:text="@string/guide_4" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -351,7 +351,7 @@
                     android:layout_marginTop="10dp"
                     android:background="@color/color_surface_variant"
                     android:padding="10dp"
-                    android:text="Funciona solo sobre copias propias de juegos de PS Vita. Compatible con volcados NoNpDrm (app, patch y addcont), PKG y SELF sueltos."
+                    android:text="@string/guide_foot"
                     android:textColor="@color/color_muted"
                     android:textSize="11sp" />
             </LinearLayout>

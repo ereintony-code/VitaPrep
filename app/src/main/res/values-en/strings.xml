@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VitaPrep</string>
+    <string name="hero_title">VitaPrep</string>
+    <string name="hero_subtitle">Inspect and prepare the data of your PS Vita copy for use on PC or Android</string>
+
+    <!-- Steps -->
+    <string name="step1">1  Choose path</string>
+    <string name="step2">2  Analyze</string>
+    <string name="step3">3  Prepare</string>
+
+    <!-- Step 1 -->
+    <string name="card1_title">1 · Game data path</string>
+    <string name="card1_help">Select the title folder or a folder containing app/, patch/ and addcont/.</string>
+    <string name="input_none">No folder selected</string>
+    <string name="btn_select_input">Select folder</string>
+    <string name="btn_analyze">Analyze status</string>
+
+    <!-- Step 2 -->
+    <string name="card2_title">2 · Analysis result</string>
+    <string name="status_none">NOT ANALYZED</string>
+    <string name="status_explain_idle">Select a folder and tap Analyze to see the status of its files.</string>
+    <string name="stat_pfs">PFS layer</string>
+    <string name="stat_self">Protected SELFs</string>
+    <string name="stat_plain">Plaintext files</string>
+    <string name="stat_lic">License</string>
+    <string name="stat_yes">YES</string>
+    <string name="stat_no">NO</string>
+
+    <!-- Comparison -->
+    <string name="cmp_title">What an unprepared copy looks like vs. a prepared one</string>
+    <string name="cmp_help">A PS Vita game arrives protected by two layers. This is what changes when you prepare it:</string>
+    <string name="cmp_before">UNPREPARED</string>
+    <string name="cmp_before_self">SELF  →  SCE\0</string>
+    <string name="cmp_before_index">Index  →  SCENGPFS</string>
+    <string name="cmp_before_sig">Signatures  →  SCEIRODB</string>
+    <string name="cmp_before_data">Data  →  AES protected</string>
+    <string name="cmp_before_note">Not readable by the game on PC</string>
+    <string name="cmp_after">PREPARED</string>
+    <string name="cmp_after_elf">ELF  →  7F 45 4C 46</string>
+    <string name="cmp_after_index">Index  →  unencrypted</string>
+    <string name="cmp_after_sig">Signatures  →  verified</string>
+    <string name="cmp_after_data">Data  →  plaintext CPK</string>
+    <string name="cmp_after_note">Ready to use on PC / emulator</string>
+    <string name="cmp_foot">The copy key (16 bytes) is read automatically from work.bin or the title\'s public key. The PFS layer (sectors) is prepared first, then SELF (executables → .elf).</string>
+
+    <!-- Step 3 -->
+    <string name="card3_title">3 · Prepare</string>
+    <string name="klic_hint">Copy key (optional)</string>
+    <string name="klic_helper">Detected from work.bin or the title\'s public key; you can also enter it manually</string>
+    <string name="chk_original_names">Keep original names (ready for launcher)</string>
+    <string name="output_none">Output folder: not chosen</string>
+    <string name="btn_select_output">Choose output folder</string>
+    <string name="btn_decrypt">Prepare now</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <!-- Guide -->
+    <string name="guide_title">Quick guide</string>
+    <string name="guide_1">1. Select the game\'s data folder.</string>
+    <string name="guide_2">2. Tap Analyze: you\'ll see whether it is protected or already ready.</string>
+    <string name="guide_3">3. If protected, choose an output folder and tap Prepare.</string>
+    <string name="guide_4">4. Original files are never modified.</string>
+    <string name="guide_foot">Works only on your own copies of PS Vita games. Compatible with NoNpDrm dumps (app, patch and addcont), PKG and standalone SELFs.</string>
+
+    <!-- Status and dynamic messages -->
+    <string name="toast_select_folder">Select a folder first</string>
+    <string name="toast_select_output">Select an output folder first</string>
+    <string name="status_analyzing">ANALYZING…</string>
+    <string name="status_explain_analyzing">Inspecting file headers…</string>
+    <string name="status_explain_select_analyze">Tap \"Analyze status\" to check this path.</string>
+    <string name="status_error">ERROR</string>
+    <string name="status_explain_error">Could not analyze: %1$s</string>
+    <string name="status_protected">PROTECTED  ·  PREPARATION REQUIRED</string>
+    <string name="status_protected_explain">The files are protected by PS Vita\'s PFS/SELF layers. You must prepare them before using them on PC or in an emulator. Content folders detected: %1$d.</string>
+    <string name="status_mixed">MIXED  ·  SOME CONTENT TO PREPARE</string>
+    <string name="status_mixed_explain">Found %1$d protected items and %2$d in plaintext. Preparation will act on the ones still protected.</string>
+    <string name="status_ready">READY  ·  NO PROTECTION</string>
+    <string name="status_ready_explain">No protection layers detected: the files are already in plaintext (%1$d readable items). Nothing to prepare.</string>
+    <string name="status_unknown">NOT RECOGNIZED</string>
+    <string name="status_unknown_explain">No PFS/SELF markers or recognizable game files found. Select the title folder or the folder containing app/, patch/ and addcont/.</string>
+    <string name="game_info">Title: %1$s  v%2$s\n%3$s</string>
+    <string name="license_info">Copy key (%1$s)\nContent ID: %2$s\nKey: %3$s</string>
+    <string name="license_public_info">Title public key applied (%1$s)\nKey: %2$s</string>
+    <string name="detail_protected">[PROTECTED] </string>
+    <string name="detail_plain">[PLAINTEXT] </string>
+    <string name="detail_sep">  —  </string>
+    <string name="detail_more">… and %1$d more items</string>
+    <string name="progress_preparing">Preparing…</string>
+    <string name="progress_counter">%1$s / %2$s · %3$s</string>
+    <string name="status_completed">COMPLETED</string>
+    <string name="status_completed_explain">PFS: %1$d prepared, %2$d copied, %3$d empty\nSELF: %4$d converted to ELF, %5$d failed\nOutput: %6$s</string>
+    <string name="aviso_prefix">NOTE: </string>
+    <string name="toast_completed">Preparation completed</string>
+    <string name="toast_cancelled">Operation cancelled</string>
+    <string name="toast_error">Error: %1$s</string>
+    <string name="output_path">Output folder: %1$s</string>
+    <string name="tipo_self">Encrypted SELF</string>
+    <string name="tipo_pfs_db">PFS database</string>
+    <string name="tipo_cpk">Plaintext CPK</string>
+    <string name="tipo_elf">Plaintext ELF</string>
+    <string name="tipo_sfo">param.sfo</string>
+    <string name="tipo_other">Other</string>
+    <string name="origin_auto">work.bin (automatic)</string>
+    <string name="origin_unreadable">unreadable work.bin</string>
+    <string name="origin_none">no license</string>
+</resources>

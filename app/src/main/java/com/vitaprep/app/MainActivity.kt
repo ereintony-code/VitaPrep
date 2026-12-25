@@ -39,8 +39,8 @@ class MainActivity : AppCompatActivity() {
         b.btnAnalyze.isEnabled = true
         b.btnDecrypt.isEnabled = false
         resetStats()
-        showStatus("SIN ANALIZAR", R.color.color_neutral_bg, R.color.color_ink)
-        b.statusExplain.text = "Pulsa «Analizar estado» para comprobar el estado de esta ruta."
+        showStatus(getString(R.string.status_none), R.color.color_neutral_bg, R.color.color_ink)
+        b.statusExplain.text = getString(R.string.status_explain_select_analyze)
         b.gameInfo.visibility = View.GONE
         b.licenseInfo.visibility = View.GONE
         b.klicenseeInput.setText("")
@@ -55,7 +55,7 @@ class MainActivity : AppCompatActivity() {
             Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
         outputUri = uri
         val doc = DocumentFile.fromTreeUri(this, uri)
-        b.outputPath.text = "Carpeta de salida: ${doc?.name ?: uri}"
+        b.outputPath.text = getString(R.string.output_path, doc?.name ?: uri.toString())
         updateDecryptButton()
     }
 
@@ -69,7 +69,7 @@ class MainActivity : AppCompatActivity() {
         b.btnSelectInput.setOnClickListener { openTreePicker(pickInput) }
         b.btnSelectOutput.setOnClickListener { openTreePicker(pickOutput) }
         b.btnAnalyze.setOnClickListener {
-            if (inputUri == null) Toast.makeText(this, "Selecciona primero una carpeta", Toast.LENGTH_SHORT).show()
+            if (inputUri == null) Toast.makeText(this, R.string.toast_select_folder, Toast.LENGTH_SHORT).show()
             else runAnalysis()
         }
         b.btnDecrypt.setOnClickListener {
@@ -95,8 +95,8 @@ class MainActivity : AppCompatActivity() {
     private fun runAnalysis() {
         val root = rootNode() ?: return
         b.btnAnalyze.isEnabled = false
-        showStatus("ANALIZANDO…", R.color.color_neutral_bg, R.color.color_ink)
-        b.statusExplain.text = "Inspeccionando los encabezados de los archivos…"
+        showStatus(getString(R.string.status_analyzing), R.color.color_neutral_bg, R.color.color_ink)
+        b.statusExplain.text = getString(R.string.status_explain_analyzing)
         lifecycleScope.launch {
             val result = withContext(Dispatchers.IO) { runCatching { VitaDecryptor.analyze(root) } }
             b.btnAnalyze.isEnabled = true
@@ -105,8 +105,8 @@ class MainActivity : AppCompatActivity() {
                 renderAnalysis(a)
                 updateDecryptButton()
             }.onFailure { e ->
-                showStatus("ERROR", R.color.color_err_bg, R.color.color_err)
-                b.statusExplain.text = "No se pudo analizar: ${e.message}"
+                showStatus(getString(R.string.status_error), R.color.color_err_bg, R.color.color_err)
+                b.statusExplain.text = getString(R.string.status_explain_error, e.message ?: "")
             }
         }
     }
@@ -114,46 +114,42 @@ class MainActivity : AppCompatActivity() {
     private fun renderAnalysis(a: VitaDecryptor.Analisis) {
         val (label, bg, fg, explain) = when (a.estado) {
             VitaDecryptor.Estado.CIFRADO -> Quad(
-                "PROTEGIDO  ·  REQUIERE PREPARACIÓN", R.color.color_warn_bg, R.color.color_warn,
-                "Los archivos están protegidos por las capas PFS/SELF de PS Vita. " +
-                    "Debes prepararlos antes de usarlos en PC o en el emulador. " +
-                    "Carpetas de contenido detectadas: ${a.numContenidos}."
+                getString(R.string.status_protected), R.color.color_warn_bg, R.color.color_warn,
+                getString(R.string.status_protected_explain, a.numContenidos)
             )
             VitaDecryptor.Estado.MIXTO -> Quad(
-                "MIXTO  ·  HAY CONTENIDO POR PREPARAR", R.color.color_warn_bg, R.color.color_warn,
-                "Se encontraron ${a.archivosCifrados} elementos protegidos y ${a.archivosEnClaro} en claro. " +
-                    "La preparación actuará sobre los que siguen protegidos."
+                getString(R.string.status_mixed), R.color.color_warn_bg, R.color.color_warn,
+                getString(R.string.status_mixed_explain, a.archivosCifrados, a.archivosEnClaro)
             )
             VitaDecryptor.Estado.DESCIFRADO -> Quad(
-                "LISTO  ·  SIN PROTECCIÓN", R.color.color_ok_bg, R.color.color_ok,
-                "No se detectaron capas de protección: los archivos ya están en claro " +
-                    "(${a.archivosEnClaro} elementos legibles). No necesitas preparar nada."
+                getString(R.string.status_ready), R.color.color_ok_bg, R.color.color_ok,
+                getString(R.string.status_ready_explain, a.archivosEnClaro)
             )
             VitaDecryptor.Estado.NO_RECONOCIDO -> Quad(
-                "NO RECONOCIDO", R.color.color_neutral_bg, R.color.color_warn,
-                "No se hallaron marcadores PFS/SELF ni ficheros de juego reconocibles. " +
-                    "Selecciona la carpeta del título o la carpeta que contiene app/, patch/ y addcont/."
+                getString(R.string.status_unknown), R.color.color_neutral_bg, R.color.color_warn,
+                getString(R.string.status_unknown_explain)
             )
         }
         showStatus(label, bg, fg)
         b.statusExplain.text = explain
 
-        b.statPfs.text = if (a.pfsCifrado) "SÍ" else "NO"
+        val yes = getString(R.string.stat_yes)
+        val no = getString(R.string.stat_no)
+        b.statPfs.text = if (a.pfsCifrado) yes else no
         b.statSelf.text = a.selfsCifrados.toString()
         b.statPlain.text = a.archivosEnClaro.toString()
-        b.statLic.text = if (a.licencia != null) "SÍ" else "NO"
+        b.statLic.text = if (a.licencia != null) yes else no
 
         if (a.titleId.isNotEmpty()) {
             b.gameInfo.visibility = View.VISIBLE
-            b.gameInfo.text = "Juego: ${a.titleId}  v${a.version}\n${a.titulo}"
+            b.gameInfo.text = getString(R.string.game_info, a.titleId, a.version, a.titulo)
         } else {
             b.gameInfo.visibility = View.GONE
         }
         a.licencia?.let { lic ->
             b.licenseInfo.visibility = View.VISIBLE
-            b.licenseInfo.text = "Clave de la copia (${a.licenciaOrigen})\n" +
-                "Content ID: ${lic.contentId}\n" +
-                "Clave: ${VitaDecryptor.formatKlicensee(lic.klicensee)}"
+            b.licenseInfo.text = getString(R.string.license_info, localizeOrigin(a.licenciaOrigen),
+                lic.contentId, VitaDecryptor.formatKlicensee(lic.klicensee))
         }
         // Si no hay work.bin/license.rif, proponer la clave pública del título (B)
         if (a.licencia == null) {
@@ -163,17 +159,16 @@ class MainActivity : AppCompatActivity() {
                     b.klicenseeInput.setText(pubHex)
                 }
                 b.licenseInfo.visibility = View.VISIBLE
-                b.licenseInfo.text = "Clave pública del título aplicada (${a.titleId})\n" +
-                    "Clave: $pubHex"
+                b.licenseInfo.text = getString(R.string.license_public_info, a.titleId, pubHex)
             }
         }
 
         val sb = StringBuilder()
         a.detalles.take(40).forEach { d ->
-            sb.append(if (d.cifrado) "[PROTEGIDO] " else "[EN CLARO] ")
-                .append(d.ruta).append("  —  ").append(d.tipo).append('\n')
+            sb.append(getString(if (d.cifrado) R.string.detail_protected else R.string.detail_plain))
+                .append(d.ruta).append(getString(R.string.detail_sep)).append(localizeTipo(d.tipo)).append('\n')
         }
-        if (a.detalles.size > 40) sb.append("… y ${a.detalles.size - 40} elementos más")
+        if (a.detalles.size > 40) sb.append(getString(R.string.detail_more, a.detalles.size - 40))
         b.logText.visibility = View.VISIBLE
         b.logText.text = sb.toString()
 
@@ -210,7 +205,7 @@ class MainActivity : AppCompatActivity() {
         val root = rootNode() ?: return
         val outUri = outputUri
         if (outUri == null) {
-            Toast.makeText(this, "Selecciona primero una carpeta de salida", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.toast_select_output, Toast.LENGTH_SHORT).show()
             return
         }
         val outDoc = DocumentFile.fromTreeUri(this, outUri) ?: return
@@ -227,13 +222,13 @@ class MainActivity : AppCompatActivity() {
         }
 
         cancelled = false
-        b.btnDecrypt.text = "Cancelar"
+        b.btnDecrypt.text = getString(R.string.btn_cancel)
         b.btnAnalyze.isEnabled = false
         b.btnSelectInput.isEnabled = false
         b.btnSelectOutput.isEnabled = false
         b.progress.visibility = View.VISIBLE
         b.progressText.visibility = View.VISIBLE
-        b.progressText.text = "Preparando…"
+        b.progressText.text = getString(R.string.progress_preparing)
         setStep(3)
         val log = StringBuilder()
         b.logText.visibility = View.VISIBLE
@@ -255,7 +250,8 @@ class MainActivity : AppCompatActivity() {
                                     b.progress.isIndeterminate = false
                                     b.progress.max = total.coerceAtLeast(1)
                                     b.progress.progress = done
-                                    b.progressText.text = "${fmt.format(done)} / ${fmt.format(total)} · $text"
+                                    b.progressText.text = getString(R.string.progress_counter,
+                                        fmt.format(done), fmt.format(total), text)
                                     log.append(text).append('\n')
                                     if (log.length > 4000) log.delete(0, log.length - 4000)
                                     b.logText.text = log.toString()
@@ -269,32 +265,48 @@ class MainActivity : AppCompatActivity() {
             }
             b.progress.visibility = View.GONE
             b.progressText.visibility = View.GONE
-            b.btnDecrypt.text = "Preparar ahora"
+            b.btnDecrypt.text = getString(R.string.btn_decrypt)
             b.btnAnalyze.isEnabled = true
             b.btnSelectInput.isEnabled = true
             b.btnSelectOutput.isEnabled = true
             updateDecryptButton()
 
             result.onSuccess { r ->
-                showStatus("COMPLETADO", R.color.color_ok_bg, R.color.color_ok)
-                b.statusExplain.text =
-                    "PFS: ${r.pfsDecrypted} preparados, ${r.pfsCopied} copiados, ${r.pfsEmpty} vacíos\n" +
-                    "SELF: ${r.selfsDecrypted} convertidos a ELF, ${r.selfsFailed} fallidos\n" +
-                    "Salida: ${outDoc.name}"
+                showStatus(getString(R.string.status_completed), R.color.color_ok_bg, R.color.color_ok)
+                b.statusExplain.text = getString(R.string.status_completed_explain,
+                    r.pfsDecrypted, r.pfsCopied, r.pfsEmpty,
+                    r.selfsDecrypted, r.selfsFailed, outDoc.name ?: "")
                 if (r.avisos.isNotEmpty()) {
-                    r.avisos.take(10).forEach { log.append("AVISO: ").append(it).append('\n') }
+                    r.avisos.take(10).forEach { log.append(getString(R.string.aviso_prefix)).append(it).append('\n') }
                     b.logText.text = log.toString()
                 }
-                Toast.makeText(this@MainActivity, "Preparación completada", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, R.string.toast_completed, Toast.LENGTH_SHORT).show()
             }.onFailure { e ->
-                val msg = if (e is InterruptedException) "Operación cancelada" else "Error: ${e.message}"
-                showStatus("ERROR", R.color.color_err_bg, R.color.color_err)
+                val msg = if (e is InterruptedException) getString(R.string.toast_cancelled)
+                          else getString(R.string.toast_error, e.message ?: "")
+                showStatus(getString(R.string.status_error), R.color.color_err_bg, R.color.color_err)
                 b.statusExplain.text = msg
                 log.append(msg).append('\n')
                 b.logText.text = log.toString()
                 Toast.makeText(this@MainActivity, msg, Toast.LENGTH_LONG).show()
             }
         }
+    }
+
+    private fun localizeTipo(tipo: String): String = when (tipo) {
+        "SELF cifrado" -> getString(R.string.tipo_self)
+        "Base de datos PFS" -> getString(R.string.tipo_pfs_db)
+        "CPK en claro" -> getString(R.string.tipo_cpk)
+        "ELF en claro" -> getString(R.string.tipo_elf)
+        "param.sfo" -> getString(R.string.tipo_sfo)
+        else -> getString(R.string.tipo_other)
+    }
+
+    private fun localizeOrigin(origin: String): String = when (origin) {
+        "work.bin (automático)" -> getString(R.string.origin_auto)
+        "work.bin ilegible" -> getString(R.string.origin_unreadable)
+        "sin licencia" -> getString(R.string.origin_none)
+        else -> origin
     }
 
     private data class Quad<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)

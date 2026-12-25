@@ -3,4 +3,104 @@
     <string name="app_name">VitaPrep</string>
     <string name="hero_title">VitaPrep</string>
     <string name="hero_subtitle">Revisa y prepara los datos de tu copia de PS Vita para usarlos en PC o Android</string>
+
+    <!-- Pasos -->
+    <string name="step1">1  Elegir ruta</string>
+    <string name="step2">2  Analizar</string>
+    <string name="step3">3  Preparar</string>
+
+    <!-- Paso 1 -->
+    <string name="card1_title">1 · Ruta de datos del juego</string>
+    <string name="card1_help">Selecciona la carpeta del título o una carpeta que contenga app/, patch/ y addcont/.</string>
+    <string name="input_none">Ninguna carpeta seleccionada</string>
+    <string name="btn_select_input">Seleccionar carpeta</string>
+    <string name="btn_analyze">Analizar estado</string>
+
+    <!-- Paso 2 -->
+    <string name="card2_title">2 · Resultado del análisis</string>
+    <string name="status_none">SIN ANALIZAR</string>
+    <string name="status_explain_idle">Selecciona una carpeta y pulsa Analizar para ver el estado de sus archivos.</string>
+    <string name="stat_pfs">Capa PFS</string>
+    <string name="stat_self">SELF protegidos</string>
+    <string name="stat_plain">Archivos en claro</string>
+    <string name="stat_lic">Licencia</string>
+    <string name="stat_yes">SÍ</string>
+    <string name="stat_no">NO</string>
+
+    <!-- Comparativa -->
+    <string name="cmp_title">Cómo se ve una copia sin preparar vs. preparada</string>
+    <string name="cmp_help">El juego de PS Vita llega protegido por dos capas. Esto es lo que cambia al prepararlo:</string>
+    <string name="cmp_before">SIN PREPARAR</string>
+    <string name="cmp_before_self">SELF  →  SCE\0</string>
+    <string name="cmp_before_index">Índice  →  SCENGPFS</string>
+    <string name="cmp_before_sig">Firmas  →  SCEIRODB</string>
+    <string name="cmp_before_data">Datos  →  AES protegido</string>
+    <string name="cmp_before_note">No legible por el juego en PC</string>
+    <string name="cmp_after">PREPARADA</string>
+    <string name="cmp_after_elf">ELF  →  7F 45 4C 46</string>
+    <string name="cmp_after_index">Índice  →  sin cifrar</string>
+    <string name="cmp_after_sig">Firmas  →  verificadas</string>
+    <string name="cmp_after_data">Datos  →  CPK en claro</string>
+    <string name="cmp_after_note">Listo para usar en PC / emulador</string>
+    <string name="cmp_foot">La clave de la copia (16 bytes) se lee automáticamente de work.bin o de la clave pública del título. Primero se prepara la capa PFS (sectores) y luego SELF (ejecutables → .elf).</string>
+
+    <!-- Paso 3 -->
+    <string name="card3_title">3 · Preparar</string>
+    <string name="klic_hint">Clave de la copia (opcional)</string>
+    <string name="klic_helper">Se detecta de work.bin o de la clave pública del título; también puedes introducirla</string>
+    <string name="chk_original_names">Conservar nombres originales (listo para lanzador)</string>
+    <string name="output_none">Carpeta de salida: sin elegir</string>
+    <string name="btn_select_output">Elegir carpeta de salida</string>
+    <string name="btn_decrypt">Preparar ahora</string>
+    <string name="btn_cancel">Cancelar</string>
+
+    <!-- Guía -->
+    <string name="guide_title">Guía rápida</string>
+    <string name="guide_1">1. Selecciona la carpeta de datos del juego.</string>
+    <string name="guide_2">2. Pulsa Analizar: verás si está protegida o ya lista.</string>
+    <string name="guide_3">3. Si está protegida, elige una carpeta de salida y pulsa Preparar.</string>
+    <string name="guide_4">4. Los archivos originales nunca se modifican.</string>
+    <string name="guide_foot">Funciona solo sobre copias propias de juegos de PS Vita. Compatible con volcados NoNpDrm (app, patch y addcont), PKG y SELF sueltos.</string>
+
+    <!-- Estados y mensajes dinámicos -->
+    <string name="toast_select_folder">Selecciona primero una carpeta</string>
+    <string name="toast_select_output">Selecciona primero una carpeta de salida</string>
+    <string name="status_analyzing">ANALIZANDO…</string>
+    <string name="status_explain_analyzing">Inspeccionando los encabezados de los archivos…</string>
+    <string name="status_explain_select_analyze">Pulsa «Analizar estado» para comprobar el estado de esta ruta.</string>
+    <string name="status_error">ERROR</string>
+    <string name="status_explain_error">No se pudo analizar: %1$s</string>
+    <string name="status_protected">PROTEGIDO  ·  REQUIERE PREPARACIÓN</string>
+    <string name="status_protected_explain">Los archivos están protegidos por las capas PFS/SELF de PS Vita. Debes prepararlos antes de usarlos en PC o en el emulador. Carpetas de contenido detectadas: %1$d.</string>
+    <string name="status_mixed">MIXTO  ·  HAY CONTENIDO POR PREPARAR</string>
+    <string name="status_mixed_explain">Se encontraron %1$d elementos protegidos y %2$d en claro. La preparación actuará sobre los que siguen protegidos.</string>
+    <string name="status_ready">LISTO  ·  SIN PROTECCIÓN</string>
+    <string name="status_ready_explain">No se detectaron capas de protección: los archivos ya están en claro (%1$d elementos legibles). No necesitas preparar nada.</string>
+    <string name="status_unknown">NO RECONOCIDO</string>
+    <string name="status_unknown_explain">No se hallaron marcadores PFS/SELF ni ficheros de juego reconocibles. Selecciona la carpeta del título o la carpeta que contiene app/, patch/ y addcont/.</string>
+    <string name="game_info">Juego: %1$s  v%2$s\n%3$s</string>
+    <string name="license_info">Clave de la copia (%1$s)\nContent ID: %2$s\nClave: %3$s</string>
+    <string name="license_public_info">Clave pública del título aplicada (%1$s)\nClave: %2$s</string>
+    <string name="detail_protected">[PROTEGIDO] </string>
+    <string name="detail_plain">[EN CLARO] </string>
+    <string name="detail_sep">  —  </string>
+    <string name="detail_more">… y %1$d elementos más</string>
+    <string name="progress_preparing">Preparando…</string>
+    <string name="progress_counter">%1$s / %2$s · %3$s</string>
+    <string name="status_completed">COMPLETADO</string>
+    <string name="status_completed_explain">PFS: %1$d preparados, %2$d copiados, %3$d vacíos\nSELF: %4$d convertidos a ELF, %5$d fallidos\nSalida: %6$s</string>
+    <string name="aviso_prefix">AVISO: </string>
+    <string name="toast_completed">Preparación completada</string>
+    <string name="toast_cancelled">Operación cancelada</string>
+    <string name="toast_error">Error: %1$s</string>
+    <string name="output_path">Carpeta de salida: %1$s</string>
+    <string name="tipo_self">SELF cifrado</string>
+    <string name="tipo_pfs_db">Base de datos PFS</string>
+    <string name="tipo_cpk">CPK en claro</string>
+    <string name="tipo_elf">ELF en claro</string>
+    <string name="tipo_sfo">param.sfo</string>
+    <string name="tipo_other">Otro</string>
+    <string name="origin_auto">work.bin (automático)</string>
+    <string name="origin_unreadable">work.bin ilegible</string>
+    <string name="origin_none">sin licencia</string>
 </resources>
