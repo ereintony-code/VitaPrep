@@ -1,0 +1,34 @@
+# Gradle / builds
+.gradle/
+build/
+app/build/
+*.apk
+*.aab
+*.apk.idsig
+
+# IDE / caches locales
+.idea/
+.kotlin/
+local.properties
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Firmas y credenciales
+*.jks
+*.keystore
+keystore.properties
+*.pem
+*.key
+
+# Python (entornos auxiliares)
+.venv/
+__pycache__/
+*.pyc
+
+# Datos locales / verificaciones con rutas personales
+verify/
+dump/
+*.log
+*.tmp

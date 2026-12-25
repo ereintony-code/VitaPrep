@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VitaPrep</string>
+    <string name="hero_title">VitaPrep</string>
+    <string name="hero_subtitle">Revisa y prepara los datos de tu copia de PS Vita para usarlos en PC o Android</string>
+</resources>
